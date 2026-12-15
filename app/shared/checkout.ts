@@ -33,7 +33,7 @@ export async function startPackCheckout(buyer: Buyer, packId: string): Promise<s
       price_data: {
         currency: "usd",
         unit_amount: pack.priceCents,
-        product_data: { name: `Class Booking ${pack.name}`, description: `${pack.credits} class credits, any yoga or Pilates class.` },
+        product_data: { name: `Alder Street Studio ${pack.name}`, description: `${pack.credits} class credits, any yoga or Pilates class.` },
       },
     }],
     success_url: `${getAppUrl()}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -62,7 +62,7 @@ export async function startMembershipCheckout(buyer: Buyer): Promise<string> {
         currency: "usd",
         unit_amount: UNLIMITED.priceCents,
         recurring: { interval: "month" },
-        product_data: { name: `Class Booking ${UNLIMITED.name}`, description: "Every class, every week. Cancel any time." },
+        product_data: { name: `Alder Street Studio ${UNLIMITED.name}`, description: "Every class, every week. Cancel any time." },
       },
     }],
     success_url: `${getAppUrl()}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,

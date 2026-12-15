@@ -29,7 +29,7 @@ import { Button } from "@elements/ui/button";
     </main>
 
     <footer class="site-footer">
-      Class Booking · 214 Alder Street · Yoga and Pilates
+      Alder Street Studio · 214 Alder Street · Yoga and Pilates
     </footer>
   </div>
 </Layout>

@@ -74,7 +74,7 @@ function onCompClick(ui: MembersUI, m: Member, on: boolean) {
 )>
   <head>
     <title>Members · Class Booking</title>
-    <meta name="description" content="Class Booking members, credits and memberships.">
+    <meta name="description" content="Alder Street Studio members, credits and memberships.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

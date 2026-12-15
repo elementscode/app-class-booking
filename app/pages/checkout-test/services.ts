@@ -17,7 +17,7 @@ export function testLine(product: string): TestLine | undefined {
   if (product === "unlimited") {
     return {
       product,
-      name: `Class Booking ${UNLIMITED.name}`,
+      name: `Alder Street Studio ${UNLIMITED.name}`,
       description: "Every class, every week. Cancel any time.",
       amountCents: UNLIMITED.priceCents,
       recurring: true,
@@ -32,7 +32,7 @@ export function testLine(product: string): TestLine | undefined {
 
   return {
     product: pack.id,
-    name: `Class Booking ${pack.name}`,
+    name: `Alder Street Studio ${pack.name}`,
     description: `${pack.credits} class credits, any yoga or Pilates class.`,
     amountCents: pack.priceCents,
     recurring: false,

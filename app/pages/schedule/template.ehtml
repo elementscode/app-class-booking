@@ -106,7 +106,7 @@ function cancelNote(b: MyBooking): string {
 )>
   <head>
     <title>Schedule · Class Booking</title>
-    <meta name="description" content="This week's yoga and Pilates classes at Class Booking.">
+    <meta name="description" content="This week's yoga and Pilates classes at Alder Street Studio.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

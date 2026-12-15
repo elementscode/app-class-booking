@@ -33,7 +33,7 @@ function onPay(ui: PayUI, line: TestLine) {
 )>
   <head>
     <title>Checkout · Class Booking</title>
-    <meta name="description" content="Pay for your Class Booking classes.">
+    <meta name="description" content="Pay for your Alder Street Studio classes.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

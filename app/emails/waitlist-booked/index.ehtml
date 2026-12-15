@@ -15,7 +15,7 @@ import "./style.css";
 )>
   <body class="email waitlist-booked">
     <div class="email-wrap">
-      <p class="brand">Class Booking</p>
+      <p class="brand">Alder Street Studio</p>
       <h1>You're in: {className}</h1>
       <p>Hi {name}, a spot opened up and you were first on the waitlist, so we booked it for you.</p>
 
@@ -30,7 +30,7 @@ import "./style.css";
       <p><a href="/account">Manage your bookings</a></p>
 
       <div class="email-footer">
-        <p>Class Booking</p>
+        <p>Alder Street Studio</p>
       </div>
     </div>
   </body>

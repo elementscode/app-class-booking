@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4135",
-  "out": "/Users/cmather/elements/projects/demos/_shots/class-booking",
-  "debugPort": 9435,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -15,7 +14,7 @@
     },
     {
       "type": "input[type=password]",
-      "text": "packpass"
+      "text": "demo1234"
     },
     {
       "click": "button[type=submit]"

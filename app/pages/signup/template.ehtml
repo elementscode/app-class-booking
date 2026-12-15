@@ -35,7 +35,7 @@ function onSubmit(form: SignupForm) {
 )>
   <head>
     <title>Create an account · Class Booking</title>
-    <meta name="description" content="Join Class Booking to book yoga and Pilates classes.">
+    <meta name="description" content="Join Alder Street Studio to book yoga and Pilates classes.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

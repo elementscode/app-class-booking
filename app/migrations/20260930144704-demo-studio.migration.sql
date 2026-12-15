@@ -1,18 +1,18 @@
 -- demo studio: the staff login, three instructors, a week of classes from
 -- today, eight members on packs and memberships, their bookings, and a full
--- Reformer class with a waitlist. Every login's password is "packpass",
+-- Reformer class with a waitlist. Every login's password is "demo1234",
 -- and the sign-in page lists them all.
 
 insert into users (email, name, passwordHash, role, credits)
-     values ('staff@example.com',  'Studio Staff',  crypt('packpass', genSalt('bf', 10)), 'staff',  0),
-            ('maya@example.com',   'Maya Chen',     crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('jordan@example.com', 'Jordan Ellis',  crypt('packpass', genSalt('bf', 10)), 'member', 7),
-            ('priya@example.com',  'Priya Raman',   crypt('packpass', genSalt('bf', 10)), 'member', 2),
-            ('sam@example.com',    'Sam Okafor',    crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('lena@example.com',   'Lena Fischer',  crypt('packpass', genSalt('bf', 10)), 'member', 8),
-            ('diego@example.com',  'Diego Alvarez', crypt('packpass', genSalt('bf', 10)), 'member', 1),
-            ('hannah@example.com', 'Hannah Park',   crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('theo@example.com',   'Theo Brooks',   crypt('packpass', genSalt('bf', 10)), 'member', 0);
+     values ('staff@example.com',  'Studio Staff',  crypt('demo1234', genSalt('bf', 10)), 'staff',  0),
+            ('maya@example.com',   'Maya Chen',     crypt('demo1234', genSalt('bf', 10)), 'member', 0),
+            ('jordan@example.com', 'Jordan Ellis',  crypt('demo1234', genSalt('bf', 10)), 'member', 7),
+            ('priya@example.com',  'Priya Raman',   crypt('demo1234', genSalt('bf', 10)), 'member', 2),
+            ('sam@example.com',    'Sam Okafor',    crypt('demo1234', genSalt('bf', 10)), 'member', 0),
+            ('lena@example.com',   'Lena Fischer',  crypt('demo1234', genSalt('bf', 10)), 'member', 8),
+            ('diego@example.com',  'Diego Alvarez', crypt('demo1234', genSalt('bf', 10)), 'member', 1),
+            ('hannah@example.com', 'Hannah Park',   crypt('demo1234', genSalt('bf', 10)), 'member', 0),
+            ('theo@example.com',   'Theo Brooks',   crypt('demo1234', genSalt('bf', 10)), 'member', 0);
 
 -- Members joined over the last few months, not all on the day of the seed.
 update users u

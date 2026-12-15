@@ -139,7 +139,7 @@ function onAddSubmit(ui: StudioUI, draft: NewClass) {
 )>
   <head>
     <title>Studio · Class Booking</title>
-    <meta name="description" content="Manage the Class Booking schedule.">
+    <meta name="description" content="Manage the Alder Street Studio schedule.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
