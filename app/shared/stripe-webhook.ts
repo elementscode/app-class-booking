@@ -10,7 +10,7 @@ const EVENTS = [
   "customer.subscription.deleted",
 ] as const;
 
-const DESCRIPTION = "Registered by PackPass";
+const DESCRIPTION = "Registered by Class Booking";
 
 let ensured = "";
 

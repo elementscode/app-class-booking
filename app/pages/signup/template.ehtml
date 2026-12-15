@@ -34,8 +34,8 @@ function onSubmit(form: SignupForm) {
   private form: SignupForm = { name: "", email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Create an account · PackPass</title>
-    <meta name="description" content="Join PackPass Studio to book yoga and Pilates classes.">
+    <title>Create an account · Class Booking</title>
+    <meta name="description" content="Join Class Booking to book yoga and Pilates classes.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

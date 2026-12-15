@@ -1,0 +1,87 @@
+{
+  "base": "http://localhost:4135",
+  "out": "/Users/cmather/elements/projects/demos/_shots/class-booking",
+  "debugPort": 9435,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "type": "input[type=email], input[name=email]",
+      "text": "staff@example.com"
+    },
+    {
+      "type": "input[type=password]",
+      "text": "packpass"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "{const b=[...document.querySelectorAll('button')].find(b=>/^TUE/i.test(b.textContent.trim()));b&&b.click();}"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "schedule"
+    },
+    {
+      "goto": "/studio"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "{const b=[...document.querySelectorAll('button')].find(b=>/^TUE/i.test(b.textContent.trim()));b&&b.click();}"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "studio"
+    },
+    {
+      "goto": "/studio"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "{const b=[...document.querySelectorAll('button')].find(b=>/^TUE/i.test(b.textContent.trim()));b&&b.click();}"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "eval": "{let e=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Reformer Pilates');while(e&&![...e.querySelectorAll('a')].some(a=>a.textContent.trim()==='Roster'))e=e.parentElement;[...e.querySelectorAll('a')].find(a=>a.textContent.trim()==='Roster').click();}"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "shot": "roster"
+    },
+    {
+      "goto": "/studio/catalog"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "catalog"
+    }
+  ]
+}

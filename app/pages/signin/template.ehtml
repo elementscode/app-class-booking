@@ -51,8 +51,8 @@ function useLogin(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · PackPass</title>
-    <meta name="description" content="Sign in to book yoga and Pilates classes at PackPass Studio.">
+    <title>Sign in · Class Booking</title>
+    <meta name="description" content="Sign in to book yoga and Pilates classes at Class Booking.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
@@ -60,7 +60,7 @@ function useLogin(form: SigninForm, login: DemoLogin) {
       <div class="page-shell signin-grid">
         <section class="signin-intro stack is-lg">
           <div class="stack is-sm">
-            <p class="eyebrow">PackPass Studio</p>
+            <p class="eyebrow">Class Booking</p>
             <h1 class="signin-title">Yoga and Pilates, booked in a tap.</h1>
             <p class="lede">See the week's classes, grab a spot with a pack credit or your unlimited plan, and hop on the waitlist when a class fills.</p>
           </div>

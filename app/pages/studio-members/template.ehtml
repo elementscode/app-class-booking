@@ -73,8 +73,8 @@ function onCompClick(ui: MembersUI, m: Member, on: boolean) {
   private ui: MembersUI = { query: "", busy: "", error: "" },
 )>
   <head>
-    <title>Members · PackPass</title>
-    <meta name="description" content="PackPass members, credits and memberships.">
+    <title>Members · Class Booking</title>
+    <meta name="description" content="Class Booking members, credits and memberships.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

@@ -138,8 +138,8 @@ function onAddSubmit(ui: StudioUI, draft: NewClass) {
   },
 )>
   <head>
-    <title>Studio · PackPass</title>
-    <meta name="description" content="Manage the PackPass schedule.">
+    <title>Studio · Class Booking</title>
+    <meta name="description" content="Manage the Class Booking schedule.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

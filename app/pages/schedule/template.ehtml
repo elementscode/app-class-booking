@@ -105,8 +105,8 @@ function cancelNote(b: MyBooking): string {
   private ui: ScheduleUI = { day: days[0].key, kind: "all" as Kind, confirming: "", busy: "", notice: "", tone: "info" as "info" },
 )>
   <head>
-    <title>Schedule · PackPass</title>
-    <meta name="description" content="This week's yoga and Pilates classes at PackPass Studio.">
+    <title>Schedule · Class Booking</title>
+    <meta name="description" content="This week's yoga and Pilates classes at Class Booking.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

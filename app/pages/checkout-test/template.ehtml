@@ -32,8 +32,8 @@ function onPay(ui: PayUI, line: TestLine) {
   private ui: PayUI = { busy: false, error: "" },
 )>
   <head>
-    <title>Checkout · PackPass</title>
-    <meta name="description" content="Pay for your PackPass classes.">
+    <title>Checkout · Class Booking</title>
+    <meta name="description" content="Pay for your Class Booking classes.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

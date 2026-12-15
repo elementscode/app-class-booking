@@ -17,7 +17,7 @@ export default function route(req: Request, res: Response) {
            end as plan
       from users u
       left join memberships m on m.userId = u.id
-     where u.email like '%@packpass.test'
+     where u.email like '%@example.com'
      order by u.role desc, u.name
   `.all();
 

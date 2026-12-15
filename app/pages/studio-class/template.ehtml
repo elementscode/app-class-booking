@@ -86,7 +86,7 @@ function onRemoveClick(ui: RosterUI, r: RosterEntry, refund: boolean) {
   private ui: RosterUI = { removing: "", busy: "", notice: "", error: "" },
 )>
   <head>
-    <title>Roster · PackPass</title>
+    <title>Roster · Class Booking</title>
     <meta name="description" content="Class roster and check-in.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

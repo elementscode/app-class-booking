@@ -192,8 +192,8 @@ function onCancelEdit(ui: CatalogUI, iDraft: Instructor, tDraft: ClassType) {
   private tDraft: ClassType = blankClassType(),
 )>
   <head>
-    <title>Classes and instructors · PackPass</title>
-    <meta name="description" content="The classes PackPass teaches and who teaches them.">
+    <title>Classes and instructors · Class Booking</title>
+    <meta name="description" content="The classes taught at Class Booking and who teaches them.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

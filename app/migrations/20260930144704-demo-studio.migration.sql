@@ -4,45 +4,45 @@
 -- and the sign-in page lists them all.
 
 insert into users (email, name, passwordHash, role, credits)
-     values ('staff@packpass.test',  'Studio Staff',  crypt('packpass', genSalt('bf', 10)), 'staff',  0),
-            ('maya@packpass.test',   'Maya Chen',     crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('jordan@packpass.test', 'Jordan Ellis',  crypt('packpass', genSalt('bf', 10)), 'member', 7),
-            ('priya@packpass.test',  'Priya Raman',   crypt('packpass', genSalt('bf', 10)), 'member', 2),
-            ('sam@packpass.test',    'Sam Okafor',    crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('lena@packpass.test',   'Lena Fischer',  crypt('packpass', genSalt('bf', 10)), 'member', 8),
-            ('diego@packpass.test',  'Diego Alvarez', crypt('packpass', genSalt('bf', 10)), 'member', 1),
-            ('hannah@packpass.test', 'Hannah Park',   crypt('packpass', genSalt('bf', 10)), 'member', 0),
-            ('theo@packpass.test',   'Theo Brooks',   crypt('packpass', genSalt('bf', 10)), 'member', 0);
+     values ('staff@example.com',  'Studio Staff',  crypt('packpass', genSalt('bf', 10)), 'staff',  0),
+            ('maya@example.com',   'Maya Chen',     crypt('packpass', genSalt('bf', 10)), 'member', 0),
+            ('jordan@example.com', 'Jordan Ellis',  crypt('packpass', genSalt('bf', 10)), 'member', 7),
+            ('priya@example.com',  'Priya Raman',   crypt('packpass', genSalt('bf', 10)), 'member', 2),
+            ('sam@example.com',    'Sam Okafor',    crypt('packpass', genSalt('bf', 10)), 'member', 0),
+            ('lena@example.com',   'Lena Fischer',  crypt('packpass', genSalt('bf', 10)), 'member', 8),
+            ('diego@example.com',  'Diego Alvarez', crypt('packpass', genSalt('bf', 10)), 'member', 1),
+            ('hannah@example.com', 'Hannah Park',   crypt('packpass', genSalt('bf', 10)), 'member', 0),
+            ('theo@example.com',   'Theo Brooks',   crypt('packpass', genSalt('bf', 10)), 'member', 0);
 
 -- Members joined over the last few months, not all on the day of the seed.
 update users u
    set createdAt = now() - j.ago
-  from (values ('staff@packpass.test',  interval '200 days'),
-               ('maya@packpass.test',   interval '142 days'),
-               ('jordan@packpass.test', interval '96 days'),
-               ('priya@packpass.test',  interval '61 days'),
-               ('sam@packpass.test',    interval '118 days'),
-               ('lena@packpass.test',   interval '23 days'),
-               ('diego@packpass.test',  interval '74 days'),
-               ('hannah@packpass.test', interval '167 days'),
-               ('theo@packpass.test',   interval '45 days'))
+  from (values ('staff@example.com',  interval '200 days'),
+               ('maya@example.com',   interval '142 days'),
+               ('jordan@example.com', interval '96 days'),
+               ('priya@example.com',  interval '61 days'),
+               ('sam@example.com',    interval '118 days'),
+               ('lena@example.com',   interval '23 days'),
+               ('diego@example.com',  interval '74 days'),
+               ('hannah@example.com', interval '167 days'),
+               ('theo@example.com',   interval '45 days'))
        as j (email, ago)
  where u.email = j.email;
 
 insert into memberships (userId, status, currentPeriodEnd, cancelAtPeriodEnd)
-     select id, 'active', now() + interval '18 days', false from users where email = 'maya@packpass.test'
+     select id, 'active', now() + interval '18 days', false from users where email = 'maya@example.com'
       union all
-     select id, 'active', now() + interval '6 days', true from users where email = 'sam@packpass.test'
+     select id, 'active', now() + interval '6 days', true from users where email = 'sam@example.com'
       union all
-     select id, 'active', now() + interval '25 days', false from users where email = 'hannah@packpass.test';
+     select id, 'active', now() + interval '25 days', false from users where email = 'hannah@example.com';
 
 insert into payments (stripeSessionId, userId, product, credits, amountTotal, currency, createdAt)
      select 'seed_' || u.email, u.id, p.product, p.credits, p.amount, 'usd', now() - p.ago
-       from (values ('jordan@packpass.test', 'pack10', 10, 19000, interval '12 days'),
-                    ('priya@packpass.test',  'pack5',   5, 10500, interval '9 days'),
-                    ('lena@packpass.test',   'pack10', 10, 19000, interval '3 days'),
-                    ('diego@packpass.test',  'pack5',   5, 10500, interval '20 days'),
-                    ('theo@packpass.test',   'pack5',   5, 10500, interval '30 days'))
+       from (values ('jordan@example.com', 'pack10', 10, 19000, interval '12 days'),
+                    ('priya@example.com',  'pack5',   5, 10500, interval '9 days'),
+                    ('lena@example.com',   'pack10', 10, 19000, interval '3 days'),
+                    ('diego@example.com',  'pack5',   5, 10500, interval '20 days'),
+                    ('theo@example.com',   'pack5',   5, 10500, interval '30 days'))
             as p (email, product, credits, amount, ago)
        join users u on u.email = p.email;
 
@@ -95,61 +95,61 @@ create temporary table seedBookings (email text, dayOffset integer, slot integer
 
 -- slot is the class's place in that day's timetable, from 1.
 insert into seedBookings (email, dayOffset, slot, status, checkedIn)
-     values ('maya@packpass.test',   0, 1, 'booked', true),
-            ('jordan@packpass.test', 0, 1, 'booked', true),
-            ('lena@packpass.test',   0, 1, 'booked', false),
-            ('hannah@packpass.test', 0, 2, 'booked', true),
-            ('sam@packpass.test',    0, 2, 'booked', true),
-            ('priya@packpass.test',  0, 3, 'booked', true),
-            ('maya@packpass.test',   0, 4, 'booked', false),
-            ('diego@packpass.test',  0, 4, 'booked', false),
-            ('theo@packpass.test',   0, 4, 'booked', false),
-            ('jordan@packpass.test', 0, 5, 'booked', false),
-            ('hannah@packpass.test', 0, 5, 'booked', false),
-            ('maya@packpass.test',   1, 2, 'booked', false),
-            ('jordan@packpass.test', 1, 2, 'booked', false),
-            ('priya@packpass.test',  1, 2, 'booked', false),
-            ('sam@packpass.test',    1, 2, 'booked', false),
-            ('hannah@packpass.test', 1, 2, 'booked', false),
-            ('lena@packpass.test',   1, 2, 'waitlisted', false),
-            ('diego@packpass.test',  1, 2, 'waitlisted', false),
-            ('lena@packpass.test',   1, 1, 'booked', false),
-            ('maya@packpass.test',   2, 1, 'booked', false),
-            ('sam@packpass.test',    2, 3, 'booked', false),
-            ('lena@packpass.test',   2, 5, 'booked', false),
-            ('hannah@packpass.test', 3, 1, 'booked', false),
-            ('jordan@packpass.test', 3, 2, 'booked', false),
-            ('maya@packpass.test',   4, 2, 'booked', false),
-            ('hannah@packpass.test', 5, 1, 'booked', false),
-            ('maya@packpass.test',   1, 1, 'booked', false),
-            ('hannah@packpass.test', 1, 1, 'booked', false),
-            ('sam@packpass.test',    1, 1, 'booked', false),
-            ('jordan@packpass.test', 1, 1, 'booked', false),
-            ('priya@packpass.test',  1, 3, 'booked', false),
-            ('sam@packpass.test',    1, 3, 'booked', false),
-            ('hannah@packpass.test', 1, 3, 'booked', false),
-            ('maya@packpass.test',   1, 3, 'booked', false),
-            ('jordan@packpass.test', 1, 3, 'booked', false),
-            ('lena@packpass.test',   1, 3, 'booked', false),
-            ('diego@packpass.test',  1, 3, 'booked', false),
-            ('maya@packpass.test',   1, 4, 'booked', false),
-            ('lena@packpass.test',   1, 4, 'booked', false),
-            ('hannah@packpass.test', 1, 4, 'booked', false),
-            ('jordan@packpass.test', 1, 5, 'booked', false),
-            ('sam@packpass.test',    1, 5, 'booked', false),
-            ('hannah@packpass.test', 1, 5, 'booked', false),
-            ('maya@packpass.test',   1, 5, 'booked', false),
-            ('priya@packpass.test',  1, 5, 'booked', false),
-            ('lena@packpass.test',   1, 5, 'booked', false),
-            ('hannah@packpass.test', 2, 1, 'booked', false),
-            ('jordan@packpass.test', 2, 1, 'booked', false),
-            ('maya@packpass.test',   2, 2, 'booked', false),
-            ('hannah@packpass.test', 2, 2, 'booked', false),
-            ('sam@packpass.test',    2, 2, 'booked', false),
-            ('maya@packpass.test',   2, 4, 'booked', false),
-            ('lena@packpass.test',   2, 4, 'booked', false),
-            ('hannah@packpass.test', 2, 5, 'booked', false),
-            ('sam@packpass.test',    2, 5, 'booked', false);
+     values ('maya@example.com',   0, 1, 'booked', true),
+            ('jordan@example.com', 0, 1, 'booked', true),
+            ('lena@example.com',   0, 1, 'booked', false),
+            ('hannah@example.com', 0, 2, 'booked', true),
+            ('sam@example.com',    0, 2, 'booked', true),
+            ('priya@example.com',  0, 3, 'booked', true),
+            ('maya@example.com',   0, 4, 'booked', false),
+            ('diego@example.com',  0, 4, 'booked', false),
+            ('theo@example.com',   0, 4, 'booked', false),
+            ('jordan@example.com', 0, 5, 'booked', false),
+            ('hannah@example.com', 0, 5, 'booked', false),
+            ('maya@example.com',   1, 2, 'booked', false),
+            ('jordan@example.com', 1, 2, 'booked', false),
+            ('priya@example.com',  1, 2, 'booked', false),
+            ('sam@example.com',    1, 2, 'booked', false),
+            ('hannah@example.com', 1, 2, 'booked', false),
+            ('lena@example.com',   1, 2, 'waitlisted', false),
+            ('diego@example.com',  1, 2, 'waitlisted', false),
+            ('lena@example.com',   1, 1, 'booked', false),
+            ('maya@example.com',   2, 1, 'booked', false),
+            ('sam@example.com',    2, 3, 'booked', false),
+            ('lena@example.com',   2, 5, 'booked', false),
+            ('hannah@example.com', 3, 1, 'booked', false),
+            ('jordan@example.com', 3, 2, 'booked', false),
+            ('maya@example.com',   4, 2, 'booked', false),
+            ('hannah@example.com', 5, 1, 'booked', false),
+            ('maya@example.com',   1, 1, 'booked', false),
+            ('hannah@example.com', 1, 1, 'booked', false),
+            ('sam@example.com',    1, 1, 'booked', false),
+            ('jordan@example.com', 1, 1, 'booked', false),
+            ('priya@example.com',  1, 3, 'booked', false),
+            ('sam@example.com',    1, 3, 'booked', false),
+            ('hannah@example.com', 1, 3, 'booked', false),
+            ('maya@example.com',   1, 3, 'booked', false),
+            ('jordan@example.com', 1, 3, 'booked', false),
+            ('lena@example.com',   1, 3, 'booked', false),
+            ('diego@example.com',  1, 3, 'booked', false),
+            ('maya@example.com',   1, 4, 'booked', false),
+            ('lena@example.com',   1, 4, 'booked', false),
+            ('hannah@example.com', 1, 4, 'booked', false),
+            ('jordan@example.com', 1, 5, 'booked', false),
+            ('sam@example.com',    1, 5, 'booked', false),
+            ('hannah@example.com', 1, 5, 'booked', false),
+            ('maya@example.com',   1, 5, 'booked', false),
+            ('priya@example.com',  1, 5, 'booked', false),
+            ('lena@example.com',   1, 5, 'booked', false),
+            ('hannah@example.com', 2, 1, 'booked', false),
+            ('jordan@example.com', 2, 1, 'booked', false),
+            ('maya@example.com',   2, 2, 'booked', false),
+            ('hannah@example.com', 2, 2, 'booked', false),
+            ('sam@example.com',    2, 2, 'booked', false),
+            ('maya@example.com',   2, 4, 'booked', false),
+            ('lena@example.com',   2, 4, 'booked', false),
+            ('hannah@example.com', 2, 5, 'booked', false),
+            ('sam@example.com',    2, 5, 'booked', false);
 
 insert into bookings (sessionId, userId, status, usedCredit, waitlistedAt, checkedInAt, createdAt)
      select s.id,

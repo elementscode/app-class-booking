@@ -1,0 +1,86 @@
+{
+  "app": "packpass",
+  "slug": "class-booking",
+  "name": "Class Booking",
+  "kind": "class booking app",
+  "lede": "An open source class booking app for a yoga and Pilates studio, with a weekly schedule, class credits and unlimited plans, waitlists and a front desk view. You customize the class booking app with your AI agent as your studio needs change.",
+  "features": [
+    {
+      "title": "Weekly schedule",
+      "text": "Members pick a day and see each class with its instructor, room and open spots. They can filter the list to yoga or Pilates."
+    },
+    {
+      "title": "Booking with credits",
+      "text": "A member books a class with a class credit or an unlimited plan. A cancellation 12 or more hours before class returns the credit."
+    },
+    {
+      "title": "Waitlists",
+      "text": "A full class offers a waitlist. When a spot opens, the next member on the list is booked and gets an email."
+    },
+    {
+      "title": "Buy classes",
+      "text": "Members buy a class pack or an unlimited monthly plan by card with Stripe checkout."
+    },
+    {
+      "title": "Class reminders",
+      "text": "Each booked member gets an email two hours before class."
+    },
+    {
+      "title": "Front desk",
+      "text": "Staff see each day's classes with bookings and waitlists, open a roster to check members in or remove them, and add, edit or cancel classes. Staff also edit the class types and instructors."
+    }
+  ],
+  "shots": [
+    {
+      "key": "schedule",
+      "label": "Schedule",
+      "text": "A day of classes with instructor, room and open spots, and a Book or Join waitlist button on each class."
+    },
+    {
+      "key": "studio",
+      "label": "Studio schedule",
+      "text": "The staff view of a day: bookings against capacity, waitlist sizes, and buttons for roster, edit and cancel."
+    },
+    {
+      "key": "roster",
+      "label": "Class roster",
+      "text": "One class with its booked members, a button to remove each member, and the waitlist in order."
+    },
+    {
+      "key": "catalog",
+      "label": "Classes",
+      "text": "The class types with their length and capacity, and the instructors with their bios."
+    }
+  ],
+  "requests": [
+    "Let members book a recurring spot in the same class every week.",
+    "Text a member when a waitlist spot opens, in addition to the email.",
+    "Add a page that shows each instructor's attendance for the month."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Bookings, spots left and waitlists change on the schedule and on the staff view when a member books or cancels."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Member and staff accounts, with staff pages that members cannot open."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron job runs every five minutes and schedules the class reminder emails."
+    },
+    {
+      "title": "Email",
+      "text": "The class reminder email and the email that tells a member a waitlist spot opened."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to book, cancel, check in and edit classes."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample studio, and the build applies each file."
+    }
+  ]
+}

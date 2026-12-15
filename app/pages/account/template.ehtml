@@ -134,8 +134,8 @@ function bookingNote(b: MyBooking): string {
   private ui: AccountUI = { busy: "", error: "", notice: paidMessage(paid), confirming: "" },
 )>
   <head>
-    <title>Your account · PackPass</title>
-    <meta name="description" content="Your PackPass credits, membership and bookings.">
+    <title>Your account · Class Booking</title>
+    <meta name="description" content="Your Class Booking credits, membership and bookings.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
@@ -147,7 +147,7 @@ function bookingNote(b: MyBooking): string {
           <p>{me.at(0)?.email}</p>
         </div>
 
-        <Alert e:if={welcome} variant="info" role="none" title="Welcome to PackPass"
+        <Alert e:if={welcome} variant="info" role="none" title="Welcome to Class Booking"
                description="Pick a class pack or go unlimited below, then book your first class from the schedule." />
 
         <Alert e:if={ui.notice} variant="success" role="status" description={ui.notice} />

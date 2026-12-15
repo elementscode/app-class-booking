@@ -14,7 +14,7 @@ import "./style.css";
 )>
   <body class="email class-reminder">
     <div class="email-wrap">
-      <p class="brand">PackPass Studio</p>
+      <p class="brand">Class Booking</p>
       <h1>{className} starts soon</h1>
       <p>Hi {name}, this is your reminder that you're booked in two hours.</p>
 
@@ -28,7 +28,7 @@ import "./style.css";
       <p><a href="/account">See your bookings</a></p>
 
       <div class="email-footer">
-        <p>PackPass Studio. It is too late to cancel this class for a credit back.</p>
+        <p>Class Booking. It is too late to cancel this class for a credit back.</p>
       </div>
     </div>
   </body>

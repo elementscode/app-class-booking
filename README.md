@@ -1,108 +1,33 @@
-![Class packs, bookings and waitlists, built by Claude Code on Elements: the weekly schedule with spots left on each class, a full Reformer class with a waitlist, and the member's credits and upcoming classes.](https://elements.dev/demos/01a0f465-5b24-7e17-a800-9cc003b6eb36/poster?v=5b36ed54779e)
+![Class Booking: A day of classes with instructor, room and open spots, and a Book or Join waitlist button on each class.](.github/class-booking.png)
 
-# Build your own class booking app
+# Class Booking
 
-This repo is a finished class booking app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source class booking app for a yoga and Pilates studio, with a weekly schedule, class credits and unlimited plans, waitlists and a front desk view. Use the class booking app as it is, or ask an AI agent such as Claude Code for each change your studio needs.
 
-Class packs and memberships by card, a weekly schedule with spots left, waitlists that book the next member, and live rosters. The [demo page](https://elements.dev/demos/01a0f465-5b24-7e17-a800-9cc003b6eb36) has the prompt that built this app. The source is MIT licensed.
+**[Run the class booking app on your machine](https://elements.dev/apps/class-booking)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Weekly schedule.** Members pick a day and see each class with its instructor, room and open spots. They can filter the list to yoga or Pilates.
+- **Booking with credits.** A member books a class with a class credit or an unlimited plan. A cancellation 12 or more hours before class returns the credit.
+- **Waitlists.** A full class offers a waitlist. When a spot opens, the next member on the list is booked and gets an email.
+- **Buy classes.** Members buy a class pack or an unlimited monthly plan by card with Stripe checkout.
+- **Class reminders.** Each booked member gets an email two hours before class.
+- **Front desk.** Staff see each day's classes with bookings and waitlists, open a roster to check members in or remove them, and add, edit or cancel classes. Staff also edit the class types and instructors.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the class booking app with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=packpass&scaffold=demo-packpass" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This class booking app is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Bookings, spots left and waitlists change on the schedule and on the staff view when a member books or cancels.
+- **Sign-in and sessions.** Member and staff accounts, with staff pages that members cannot open.
+- **Jobs and cron.** A cron job runs every five minutes and schedules the class reminder emails.
+- **Email.** The class reminder email and the email that tells a member a waitlist spot opened.
+- **RPC functions.** The browser calls server functions directly to book, cancel, check in and edit classes.
+- **Migrations.** SQL files define the tables and the sample studio, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=packpass&scaffold=demo-packpass" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create packpass -scaffold=elementscode/demo-packpass
-cd packpass
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-packpass -scaffold=elementscode/demo-packpass
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## Payments
-
-Members pay for a 5-class pack, a 10-class pack, or a monthly unlimited
-subscription. Without a Stripe key, payments run through the app's built-in
-test checkout: the pay buttons open an order summary with a Pay button, and
-paying adds the credits or starts the membership exactly as a real payment
-does. No card is asked for.
-
-For real Stripe Checkout, create a free sandbox at
-[dashboard.stripe.com/register](https://dashboard.stripe.com/register), copy
-the secret key from Developers, API keys, and set it as `STRIPE_SECRET_KEY` in
-`config/env/development.env`. Test with card 4242 4242 4242 4242, any future
-date and any CVC. Production requires the key (the app refuses to start
-without it) and registers its own Stripe webhook the first time a member
-starts a checkout.
-
-Emails (waitlist promotions and reminders two hours before class) are written
-to `.elements/logs/job.log` in development.
-
-## How it's built
-
-PackPass needed class credits and a monthly membership paid by card, a schedule that counts spots as members book, waitlists that fill themselves, reminder emails and live rosters for the front desk. Each of those is a part of Elements, so the agent spent its 21 minutes on the studio itself.
-
-- **Live schedule and rosters.** The schedule, each member's bookings, the class rosters and the member list are LiveTables. Spots left, the front desk's roster with its check-in boxes and each member's credits update the moment anyone books or cancels.
-
-- **Waitlists that book the next member.** Booking locks the class first, so the last spot goes to exactly one member and a full class puts the next one on the waitlist. When someone cancels, the first member on the waitlist who can still pay gets the place and an email saying so.
-
-- **Packs and memberships by card.** Members buy a class pack or a monthly unlimited membership through Stripe. Credits are granted when the member returns and again when Stripe's webhook arrives, once either way. Until a Stripe key is set, the pay buttons open a test checkout inside the app that records the purchase the same way, and in production the app registers its own webhook on the first checkout.
-
-- **Server calls as function calls.** Booking, cancelling, check-in and buying a pack call server functions straight from the page with `@rpc`.
-
-- **Background work.** A one-line cron schedule checks every five minutes for classes two hours out and queues a reminder email job for each booked member, and a member who comes off the waitlist gets an email the same way.
-
-- **Data and roles from SQL.** Migrations define the studio and seed a staff login, three instructors, a week of classes, eight members and a full Reformer class with a waitlist. Sessions and one staff guard keep the studio pages with the staff.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
