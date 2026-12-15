@@ -6,7 +6,7 @@ import { ScheduleClass, MyBooking, Member } from "#app/shared/services/live";
 import { bookClass, cancelBooking } from "#app/shared/services/booking";
 import { formatTime, formatDay, formatWhen, canCancelForCredit, CANCEL_WINDOW_HOURS } from "#app/shared/studio";
 import { Kind, Day, weekDays, classesOn, spotsLeft, endsAt } from "#app/shared/schedule";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Card, CardContent } from "@elements/ui/card";
 import { Alert, AlertAction } from "@elements/ui/alert";
 import { ToggleGroup, ToggleGroupItem } from "@elements/ui/toggle-group";
@@ -132,7 +132,7 @@ function cancelNote(b: MyBooking): string {
 
           <div class="schedule-toolbar row">
             <h2>{days.find((d) => d.key === ui.day)?.label}</h2>
-            <NativeSelect value={ui.kind} size="sm" attrs={{ "aria-label": "Class type" }}>
+            <NativeSelect value={ui.kind} size="sm" aria-label="Class type">
               <option value="all">All classes</option>
               <option value="yoga">Yoga</option>
               <option value="pilates">Pilates</option>
@@ -232,7 +232,7 @@ function cancelNote(b: MyBooking): string {
                 <span class="plan-number">{me.at(0)?.credits ?? 0}</span>
                 <p class="plan-label">{me.at(0)?.credits === 1 ? "class credit left" : "class credits left"}</p>
               </div>
-              <Button size="sm" block href="/account#buy">Buy classes</Button>
+              <ButtonLink size="sm" block href="/account#buy">Buy classes</ButtonLink>
             </CardContent>
           </Card>
 

@@ -1,11 +1,11 @@
-import { Tabs, TabsList, TabsTrigger } from "@elements/ui/tabs";
+import { Tabs, TabsList, TabsTriggerLink } from "@elements/ui/tabs";
 
 <StudioNav (active: string)>
   <Tabs value={active} class="studio-nav">
     <TabsList label="Studio">
-      <TabsTrigger value="schedule" href="/studio">Schedule</TabsTrigger>
-      <TabsTrigger value="members" href="/studio/members">Members</TabsTrigger>
-      <TabsTrigger value="catalog" href="/studio/catalog">Classes and instructors</TabsTrigger>
+      <TabsTriggerLink value="schedule" href="/studio">Schedule</TabsTriggerLink>
+      <TabsTriggerLink value="members" href="/studio/members">Members</TabsTriggerLink>
+      <TabsTriggerLink value="catalog" href="/studio/catalog">Classes and instructors</TabsTriggerLink>
     </TabsList>
   </Tabs>
 </StudioNav>

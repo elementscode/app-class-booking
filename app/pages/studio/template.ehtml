@@ -7,7 +7,7 @@ import { ScheduleClass } from "#app/shared/services/live";
 import { addClass, updateClass, cancelClass, NewClass, ClassChanges } from "#app/shared/services/studio";
 import { formatTime } from "#app/shared/studio";
 import { Day, weekDays, classesOn, spotsLeft, endsAt } from "#app/shared/schedule";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Card, CardContent } from "@elements/ui/card";
 import { Alert, AlertAction } from "@elements/ui/alert";
 import { ToggleGroup, ToggleGroupItem } from "@elements/ui/toggle-group";
@@ -201,7 +201,7 @@ function onAddSubmit(ui: StudioUI, draft: NewClass) {
                         {c.booked} / {c.capacity}
                         <Progress value={c.booked} max={c.capacity} size="sm"
                                   class={spotsLeft(c) === 0 ? "fill is-full" : "fill"}
-                                  attrs={{ "aria-label": `${c.booked} of ${c.capacity} booked` }} />
+                                  aria-label={`${c.booked} of ${c.capacity} booked`} />
                       </span>
                     </td>
                     <td class="num hide-sm">
@@ -214,7 +214,7 @@ function onAddSubmit(ui: StudioUI, draft: NewClass) {
                         <Button variant="danger" size="sm" disabled={ui.busy === c.id} onclick={() => onCancelClassClick(ui, c)}>Cancel class</Button>
                       </div>
                       <div e:elseif={!c.cancelledAt} class="row" style={{ gap: "var(--space-2)", "justify-content": "flex-end" }}>
-                        <Button size="sm" href={`/studio/classes/${c.id}`}>Roster</Button>
+                        <ButtonLink size="sm" href={`/studio/classes/${c.id}`}>Roster</ButtonLink>
                         <Button variant="ghost" size="sm" onclick={() => onEditClick(ui, edit, c)}>Edit</Button>
                         <Button e:if={+c.startsAt > Date.now()} variant="ghost" size="sm" onclick={() => ui.confirmCancel = c.id}>Cancel</Button>
                       </div>
