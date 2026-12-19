@@ -75,7 +75,7 @@ function useLogin(form: SigninForm, login: DemoLogin) {
                        value={form.email}
                        placeholder="you@example.com"
                        required
-                       attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                       autocomplete="email" autocapitalize="none" spellcheck="false" />
               </Field>
 
               <Field label="Password" reserveError={false}>
@@ -83,7 +83,7 @@ function useLogin(form: SigninForm, login: DemoLogin) {
                        name="password"
                        value={form.password}
                        required
-                       attrs={{ autocomplete: "current-password" }} />
+                       autocomplete="current-password" />
               </Field>
 
               <Button type="submit" variant="primary" block loading={form.busy}>Sign in</Button>

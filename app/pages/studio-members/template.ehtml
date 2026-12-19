@@ -98,7 +98,7 @@ function onCompClick(ui: MembersUI, m: Member, on: boolean) {
         <Alert e:if={ui.error} variant="danger" description={ui.error} />
 
         <div class="members-toolbar row">
-          <Input type="search" value={ui.query} placeholder="Search by name or email" attrs={{ "aria-label": "Search members" }} />
+          <Input type="search" value={ui.query} placeholder="Search by name or email" aria-label="Search members" />
           <span class="stat-label">{visibleMembers(members, ui.query).length} shown</span>
         </div>
 
